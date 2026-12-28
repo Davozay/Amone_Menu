@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amone Amone — Pure Organic Menu</title>
+<meta name="description" content="Amone Amone pure organic menu: coconut sauce, sesame, groundnut and afang sauces, organic honey, fresh smoothies and chilled zobo. Call to order." />
+<link rel="shortcut icon" href="./amone-logo-full.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --forest: #174d2a;
+    --forest-deep: #0f3820;
+    --leaf: #4f7942;
+    --leaf-soft: #e7efe2;
+    --ember: #f47721;
+    --ember-deep: #d9620f;
+    --honey: #ffa43a;
+    --honey-soft: #fff1dc;
+    --sand: #f5ebd9;
+    --ivory: #fffcf7;
+    --ink: #252525;
+    --muted: #6b6b6b;
+    --line: #e8dfd0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  h1, h2, h3, .display {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top ribbon */
+  .ribbon {
+    background: var(--forest-deep);
+    color: #fff;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+  }
+  .ribbon span { color: var(--honey); }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 60%, #0b2c18 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 40px;
+    align-items: center;
+    padding: 56px 0 64px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--honey);
+    margin-bottom: 14px;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--honey); }
+  .tagline { margin-top: 12px; font-size: 1.1rem; color: #e9f2e5; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+  .badge i {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--honey); flex-shrink: 0;
+  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-call { background: var(--ember); color: #fff; box-shadow: 0 12px 28px -10px rgba(244, 119, 33, 0.7); }
+  .btn-call:hover { box-shadow: 0 16px 34px -10px rgba(244, 119, 33, 0.8); }
+  .btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, 0.5); }
+  .flyer-frame {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.55);
+    border: 6px solid rgba(255, 255, 255, 0.14);
+    max-width: 420px;
+    margin-left: auto;
+  }
+  .flyer-frame img { width: 100%; height: auto; }
+  .flyer-cap {
+    text-align: center;
+    font-size: 13px;
+    color: #cfe0c8;
+    margin-top: 12px;
+  }
+
+  /* Sections */
+  section.block { padding: 64px 0 8px; }
+  .section-head { max-width: 640px; margin-bottom: 32px; }
+  .section-head .eyebrow { color: var(--ember-deep); }
+  .section-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); color: var(--forest); font-weight: 800; }
+  .section-head p { margin-top: 10px; color: var(--muted); }
+
+  /* Signature dish */
+  .signature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px -12px rgba(23, 77, 42, 0.18);
+  }
+  .signature-photo { min-height: 320px; }
+  .signature-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .signature-body { padding: 40px 36px; }
+  .sticker {
+    display: inline-block;
+    background: var(--honey-soft);
+    color: var(--ember-deep);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .signature-body h3 { font-size: 1.8rem; color: var(--forest); font-weight: 800; }
+  .signature-body p { margin-top: 12px; color: var(--muted); }
+  .tick-list { list-style: none; margin-top: 20px; display: grid; gap: 10px; }
+  .tick-list li {
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 600; font-size: 14px; color: var(--forest);
+  }
+  .tick {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--leaf-soft); color: var(--forest);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; flex-shrink: 0;
+  }
+
+  /* Sauce cards */
+  .jar-strip {
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 2.46;
+    background: var(--forest-deep);
+    border: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .jar-strip img { width: 139%; margin-top: -163%; }
+  .jar-cap { font-size: 13px; color: var(--muted); margin: -12px 0 24px; text-align: center; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(23, 77, 42, 0.06), 0 8px 24px -12px rgba(23, 77, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
+  .card-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .card-blob {
+    aspect-ratio: 4 / 3;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 3rem; font-weight: 800; color: #fff;
+  }
+  .card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-body h3 { font-size: 1.05rem; color: var(--forest); font-weight: 800; }
+  .card-body p { font-size: 13.5px; color: var(--muted); flex: 1; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .order-link {
+    font-size: 13px; font-weight: 700; color: var(--ember-deep); text-decoration: none;
+  }
+  .order-link:hover { text-decoration: underline; }
+
+  /* Honey */
+  .honey-feature {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 0;
+    background: var(--forest-deep);
+    color: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .honey-feature .signature-photo { min-height: 300px; }
+  .honey-body { padding: 40px 36px; }
+  .honey-body h3 { font-size: 1.7rem; font-weight: 800; }
+  .honey-body h3 em { font-style: normal; color: var(--honey); }
+  .honey-body > p { margin-top: 12px; color: #d9e6d3; }
+  .honey-ticks { list-style: none; margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .honey-ticks li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+  .honey-ticks .tick { background: rgba(255, 164, 58, 0.2); color: var(--honey); }
+  .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .size-photo { aspect-ratio: 3 / 3.4; overflow: hidden; background: #1a1a1a; }
+  .size-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .size-tag {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ember-deep);
+  }
+  .price {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1.25rem; font-weight: 800; color: var(--forest);
+  }
+
+  /* Smoothies (click to reveal) */
+  .reveal-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--forest);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 22px 28px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px -12px rgba(23, 77, 42, 0.4);
+    transition: background 0.15s ease;
+  }
+  .reveal-btn:hover { background: var(--forest-deep); }
+  .reveal-btn .chev {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .reveal-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .smoothies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .smoothies[hidden] { display: none; }
+  .smoothie-top { padding: 28px 24px; color: #fff; }
+  .smoothie-top .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill {
+    font-size: 12px; font-weight: 700;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .smoothie-top h3 { font-size: 1.3rem; font-weight: 800; }
+  @media (max-width: 640px) {
+    .smoothies { grid-template-columns: 1fr; }
+  }
+
+  /* Order band */
+  .order-band {
+    margin-top: 64px;
+    background: linear-gradient(135deg, var(--ember) 0%, var(--ember-deep) 100%);
+    border-radius: 24px;
+    color: #fff;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 24px 64px -24px rgba(217, 98, 15, 0.5);
+  }
+  .order-band h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; }
+  .order-band p { margin-top: 10px; color: #fff3e8; }
+  .phone-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+  .phone-row a {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; color: var(--forest-deep);
+    font-weight: 800; font-size: 1.05rem; text-decoration: none;
+    padding: 14px 28px; border-radius: 999px;
+    transition: transform 0.15s ease;
+  }
+  .phone-row a:hover { transform: translateY(-2px); }
+
+  footer {
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    padding: 28px 0 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer strong { color: var(--forest); }
+  footer .credit { margin-top: 6px; font-size: 13px; }
+  footer .credit a { color: var(--ember-deep); font-weight: 700; text-decoration: none; }
+  footer .credit a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .hero-inner, .signature, .honey-feature { grid-template-columns: 1fr; }
+    .flyer-frame { margin: 0 auto; }
+    .cards, .smoothies { grid-template-columns: repeat(2, 1fr); }
+    .sizes { grid-template-columns: 1fr 1fr; }
+    .signature-photo { min-height: 240px; }
+  }
+  @media (max-width: 560px) {
+    .cards, .sizes, .honey-ticks { grid-template-columns: 1fr; }
+    .signature-body, .honey-body { padding: 28px 24px; }
+    .hero-inner { padding: 40px 0 48px; gap: 28px; }
+    .tagline { font-size: 1rem; }
+    .badge { font-size: 12px; padding: 7px 12px; }
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; justify-content: center; }
+    .reveal-btn { font-size: 1rem; padding: 18px 20px; }
+    .phone-row { flex-direction: column; align-items: stretch; }
+    .phone-row a { justify-content: center; }
+    section.block { padding: 48px 0 8px; }
+    .order-band { padding: 36px 24px; margin-top: 48px; }
+  }
+  /* Entrance animations */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: none; }
+  }
+  .hero .eyebrow { animation: rise 0.6s ease-out both; }
+  .hero h1 { animation: rise 0.6s 0.08s ease-out both; }
+  .hero .tagline { animation: rise 0.6s 0.16s ease-out both; }
+  .hero .badges { animation: rise 0.6s 0.24s ease-out both; }
+  .hero .cta-row { animation: rise 0.6s 0.32s ease-out both; }
+  .flyer-frame { animation: pop-in 0.7s 0.2s ease-out both; }
+  .flyer-cap { animation: rise 0.6s 0.4s ease-out both; }
+
+  /* Scroll reveal (hidden state only applies once JS adds .js to <html>) */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+  .js .card[data-reveal].in:hover { transform: translateY(-4px); }
+
+  /* Card hover lift + photo zoom */
+  .card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 2px 4px rgba(23, 77, 42, 0.08), 0 20px 44px -16px rgba(23, 77, 42, 0.28);
+  }
+  .card-photo img, .size-photo img { transition: transform 0.6s ease; }
+  .card:hover .card-photo img, .card:hover .size-photo img { transform: scale(1.06); }
+
+  /* Press feedback */
+  .btn:active, .phone-row a:active, .reveal-btn:active { transform: scale(0.96); }
+
+  /* Lightbox photo viewer */
+  .flyer-frame img, .signature-photo img, .jar-strip img,
+  .card-photo img, .size-photo img { cursor: zoom-in; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; padding: 24px;
+    background: rgba(11, 30, 18, 0.92);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .lightbox.open { opacity: 1; visibility: visible; }
+  body.lb-open { overflow: hidden; }
+  .lb-figure { margin: 0; max-width: min(920px, 100%); text-align: center; }
+  .lb-figure img {
+    max-width: 100%; max-height: 78vh; height: auto;
+    margin: 0 auto; border-radius: 16px;
+    box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.6);
+  }
+  .lightbox.open .lb-figure img { animation: pop-in 0.3s ease-out; }
+  .lb-figure figcaption { color: #e9f2e5; font-size: 14px; margin-top: 12px; }
+  .lb-btn {
+    flex-shrink: 0;
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12); color: #fff;
+    font-size: 1.4rem; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .lb-btn:hover { background: rgba(255, 255, 255, 0.25); }
+  .lb-btn:active { transform: scale(0.94); }
+  .lb-close { position: absolute; top: 16px; right: 16px; }
+  @media (max-width: 560px) {
+    .lightbox { padding: 12px; gap: 8px; }
+    .lb-btn { width: 44px; height: 44px; font-size: 1.2rem; }
+    .lb-prev, .lb-next { position: absolute; bottom: 16px; }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-figure img { max-height: 70vh; }
+  }
+
+  /* Responsive safety */
+  html { scroll-behavior: smooth; }
+  body { overflow-x: clip; }
+
+  @media print {
+    .ribbon, .cta-row, .order-link, .reveal-btn { display: none; }
+    .smoothies[hidden] { display: grid; }
+    .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+    section.block { padding: 32px 0 0; }
+    body { background: #fff; }
+    .hero-inner { padding: 32px 0; }
+    .flyer-frame { box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+  <div class="ribbon">Pure Ingredients. Pure Flavor. <span>Pure You.</span></div>
+
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Amone Amone &mdash; Organic Menu</span>
+        <h1>Pure Organic <em>Coconut Sauce</em></h1>
+        <p class="tagline">Nature&rsquo;s Goodness. Purely Delicious. Made with fresh coconut, no preservatives &mdash; rich, creamy and 100% natural.</p>
+        <div class="badges">
+          <span class="badge"><i></i>100% Organic</span>
+          <span class="badge"><i></i>No Preservatives</span>
+          <span class="badge"><i></i>Rich &amp; Creamy</span>
+          <span class="badge"><i></i>Natural Ingredients</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-call" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order Now &mdash; +234 803 737 0030</a>
+          <a class="btn btn-ghost" href="tel:+2348108712374">+234 810 871 2374</a>
+        </div>
+      </div>
+      <div>
+        <div class="flyer-frame">
+          <img src="amone_menu_pic.JPG" alt="Amone Amone pure organic coconut sauce flyer showing the sauce tub and four sauce jars" />
+        </div>
+        <p class="flyer-cap">Our kitchen flyer &mdash; coconut sauce plus four more organic sauces.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Signature -->
+    <section class="block">
+      <div class="section-head">
+        <p class="eyebrow">Signature Dish</p>
+        <h2>Coconut Sauce, Fresh From Our Kitchen</h2>
+        <p>Cooked the Amone way and packed fresh &mdash; hearty, aromatic and ready to serve with rice, yam or plantain.</p>
+      </div>
+      <div class="signature">
+        <div class="signature-photo">
+          <img src="Coconut%20sauce.JPG" alt="Fresh tub of Amone coconut sauce with chicken, carrots and broccoli" />
+        </div>
+        <div class="signature-body">
+          <span class="sticker">Customer Favourite</span>
+          <h3>Pure Organic Coconut Sauce</h3>
+          <p>Slow-simmered coconut sauce with tender chicken and garden vegetables. Every tub is made fresh with natural ingredients &mdash; good for you, good for the planet.</p>
+          <ul class="tick-list">
+            <li><span class="tick">&#10003;</span> Made with fresh coconut</li>
+            <li><span class="tick">&#10003;</span> 100% organic &mdash; no preservatives</li>
+            <li><span class="tick">&#10003;</span> Rich, creamy, naturally healthy</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- More sauces -->
+    <section class="block">
+      <div class="section-head">
+        <p class="eyebrow">From The Flyer</p>
+        <h2>Discover Our Other Organic Sauces</h2>
+        <p>Three more kitchen classics, all 100% organic with no preservatives. Call to order any of them today.</p>
+      </div>
+      <div class="jar-strip" aria-hidden="true">
+        <img src="amone_menu_pic.JPG" alt="" data-caption="Sesame, Groundnut and Afang sauces on our flyer" />
+      </div>
+      <p class="jar-cap">Sesame, Groundnut and Afang &mdash; as shown on our flyer.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="card-blob" style="background: linear-gradient(135deg, #c98f3d, #8a5a1d);">S</div>
+          <div class="card-body">
+            <h3><span class="dot" style="background: #c98f3d;"></span>Organic Sesame Sauce</h3>
+            <p>Nutty, golden and smooth &mdash; a wholesome twist on a kitchen staple.</p>
+            <a class="order-link" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-photo">
+            <img src="Groundnut_sauce.JPG" alt="Pot of Amone groundnut sauce with chicken and green peas" />
+          </div>
+          <div class="card-body">
+            <h3><span class="dot" style="background: #b45a2b;"></span>Organic Groundnut Sauce</h3>
+            <p>Rich groundnut goodness with chicken, slow-cooked for deep, comforting flavour &mdash; pictured from our kitchen.</p>
+            <a class="order-link" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-photo">
+            <img src="Afang.JPG" alt="Fresh tub of Amone afang soup with assorted meat" />
+          </div>
+          <div class="card-body">
+            <h3><span class="dot" style="background: #2e7d32;"></span>Organic Afang Sauce</h3>
+            <p>Fresh afang leaves with assorted meat in rich palm oil &mdash; pictured from our kitchen.</p>
+            <a class="order-link" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Honey -->
+    <section class="block">
+      <div class="section-head">
+        <p class="eyebrow">Natural Sweetness</p>
+        <h2>Amone Amone Organic Honey</h2>
+        <p>Undiluted, unadulterated pure honey from the natural comb &mdash; never industrially produced. Pick the size that suits your home.</p>
+      </div>
+      <div class="honey-feature">
+        <div class="signature-photo">
+          <img src="Honey_thumbnail.JPG" alt="Basket of Amone Amone organic honey bottles" />
+        </div>
+        <div class="honey-body">
+          <span class="sticker">100% Natural</span>
+          <h3>Straight From <em>The Comb</em></h3>
+          <p>As stated on every Amone label &mdash; pure honey, nothing added, nothing taken away.</p>
+          <ul class="honey-ticks">
+            <li><span class="tick">&#10003;</span> Undiluted</li>
+            <li><span class="tick">&#10003;</span> Unadulterated</li>
+            <li><span class="tick">&#10003;</span> Pure honey</li>
+            <li><span class="tick">&#10003;</span> From natural comb</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sizes">
+        <article class="card">
+          <div class="size-photo">
+            <img src="small_bottle.JPG" alt="Hand holding the small bottle of Amone organic honey" />
+          </div>
+          <div class="card-body">
+            <span class="size-tag">Small Bottle</span>
+            <h3>Honey &mdash; Small</h3>
+            <p class="price">&#8358;3,500</p>
+            <p>Perfect for tasting, tea and small households.</p>
+            <a class="order-link" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="size-photo">
+            <img src="Medium_bottle.JPG" alt="Hand holding the medium bottle of Amone organic honey" />
+          </div>
+          <div class="card-body">
+            <span class="size-tag">Medium Bottle</span>
+            <h3>Honey &mdash; Medium</h3>
+            <p class="price">&#8358;13,000</p>
+            <p>The everyday family bottle for pap, oats and cooking.</p>
+            <a class="order-link" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="size-photo">
+            <img src="large_bottle.PNG" alt="Four-litre jerrycan of Amone organic honey" />
+          </div>
+          <div class="card-body">
+            <span class="size-tag">4-Litre Jerrycan</span>
+            <h3>Honey &mdash; Large</h3>
+            <p class="price">&#8358;58,000</p>
+            <p>The 4-litre value keg for big families and resellers.</p>
+            <a class="order-link" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Organic drinks -->
+    <section class="block">
+      <div class="section-head">
+        <p class="eyebrow">Fresh &amp; Natural</p>
+        <h2>Amone Organic Drinks</h2>
+        <p>Chilled zobo and fresh-blended smoothies &mdash; no additives, just nature. Tap below to see all three drinks.</p>
+      </div>
+      <button class="reveal-btn" id="drinkToggle" aria-expanded="false" aria-controls="drinkList">
+        <span id="drinkToggleLabel">Show our 3 drinks</span>
+        <span class="chev" aria-hidden="true">&#9662;</span>
+      </button>
+      <div class="smoothies" id="drinkList" hidden>
+        <article class="card">
+          <div class="card-photo">
+            <img src="Zobo.png" style="object-position: center 25%;" alt="Bottle of Amone chilled zobo hibiscus drink" />
+          </div>
+          <div class="smoothie-top" style="background: linear-gradient(135deg, #8f1d2c, #4d0a14);">
+            <h3>Zobo</h3>
+            <div class="pills">
+              <span class="pill">Hibiscus</span>
+              <span class="pill">100% Natural</span>
+              <span class="pill">Chilled &amp; Fresh</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3><span class="dot" style="background: #8f1d2c;"></span>Zobo Drink</h3>
+            <p>Brewed from natural hibiscus and served chilled &mdash; sweet, tangy and deeply refreshing.</p>
+            <a class="order-link" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-photo">
+            <img src="Amone_smoothie1.JPG" alt="Two bottles of Amone beetroot, watermelon and pineapple smoothie" />
+          </div>
+          <div class="smoothie-top" style="background: linear-gradient(135deg, #a4123f, #5c0a24);">
+            <h3>Beetroot, Watermelon &amp; Pineapple</h3>
+            <div class="pills">
+              <span class="pill">Beetroot</span>
+              <span class="pill">Watermelon</span>
+              <span class="pill">Pineapple</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3><span class="dot" style="background: #a4123f;"></span>Beetroot, Watermelon &amp; Pineapple Smoothie</h3>
+            <p>A vibrant blend of earthy beetroot, juicy watermelon and sweet pineapple &mdash; fresh and naturally refreshing.</p>
+            <a class="order-link" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-photo">
+            <img src="Amone_smoothie2.JPG" style="object-position: center 30%;" alt="Bottle of Amone creamy banana smoothie" />
+          </div>
+          <div class="smoothie-top" style="background: linear-gradient(135deg, #e0a100, #8a5f00);">
+            <h3>Banana</h3>
+            <div class="pills">
+              <span class="pill">Banana</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3><span class="dot" style="background: #e0a100;"></span>Banana Smoothie</h3>
+            <p>Creamy ripe banana, blended smooth &mdash; a simple, filling favourite for any time of day.</p>
+            <a class="order-link" href="https://wa.me/2348037370030" target="_blank" rel="noopener">Order on WhatsApp &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Order -->
+    <section class="block">
+      <div class="order-band">
+        <h2>Hungry? Order Now!</h2>
+        <p>Call or WhatsApp any of our lines and your fresh tub or bottle is on its way.<br />Taste the Purity. Love the Difference.</p>
+        <div class="phone-row">
+          <a href="https://wa.me/2348037370030" target="_blank" rel="noopener">&#9742; +234 803 737 0030</a>
+          <a href="https://wa.me/2348108712374" target="_blank" rel="noopener">&#9742; +234 810 871 2374</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Amone Amone</strong> &mdash; Pure Organic Menu &middot; Good for you, good for the planet.</p>
+      <p class="credit">Created by <a href="https://daveozay.vercel.app" target="_blank" rel="noopener">Daveozay</a></p>
+    </div>
+  </footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close photo viewer">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">&#10094;</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">&#10095;</button>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("drinkToggle");
+      var list = document.getElementById("drinkList");
+      var label = document.getElementById("drinkToggleLabel");
+      if (!btn || !list || !label) return;
+      btn.addEventListener("click", function () {
+        var open = list.hasAttribute("hidden");
+        if (open) {
+          list.removeAttribute("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          label.textContent = "Hide our 3 drinks";
+        } else {
+          list.setAttribute("hidden", "");
+          btn.setAttribute("aria-expanded", "false");
+          label.textContent = "Show our 3 drinks";
+        }
+      });
+    })();
+    (function () {
+      document.documentElement.classList.add('js');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = document.querySelectorAll(
+        '.section-head, .signature, .jar-strip, .cards > .card, ' +
+        '.honey-feature, .sizes > .card, .reveal-btn, .smoothies > .card, .order-band'
+      );
+      function cleanup(el) {
+        el.removeAttribute('data-reveal');
+        el.style.transitionDelay = '';
+      }
+      function reveal(el) {
+        el.classList.add('in');
+        el.addEventListener('transitionend', function handler(ev) {
+          if (ev.target !== el) return;
+          cleanup(el);
+          el.removeEventListener('transitionend', handler);
+        });
+      }
+      Array.prototype.forEach.call(els, function (el) {
+        el.setAttribute('data-reveal', '');
+      });
+      Array.prototype.forEach.call(els, function (el) {
+        var sibs = el.parentElement
+          ? el.parentElement.querySelectorAll(':scope > [data-reveal]')
+          : [];
+        var i = Array.prototype.indexOf.call(sibs, el);
+        el.style.transitionDelay = (Math.max(i, 0) % 6) * 80 + 'ms';
+      });
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        Array.prototype.forEach.call(els, function (el) {
+          reveal(el);
+          cleanup(el);
+        });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              reveal(entry.target);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+      }
+      var drinkBtn = document.getElementById('drinkToggle');
+      var drinkList = document.getElementById('drinkList');
+      if (drinkBtn && drinkList && !reduceMotion && drinkList.animate) {
+        drinkBtn.addEventListener('click', function () {
+          if (drinkBtn.getAttribute('aria-expanded') === 'true') {
+            drinkList.animate(
+              [
+                { opacity: 0, transform: 'translateY(14px)' },
+                { opacity: 1, transform: 'translateY(0)' }
+              ],
+              { duration: 380, easing: 'ease-out' }
+            );
+          }
+        });
+      }
+    })();
+    (function () {
+      var box = document.getElementById('lightbox');
+      var img = document.getElementById('lbImg');
+      var cap = document.getElementById('lbCap');
+      var closeBtn = document.getElementById('lbClose');
+      var prevBtn = document.getElementById('lbPrev');
+      var nextBtn = document.getElementById('lbNext');
+      if (!box || !img || !closeBtn || !prevBtn || !nextBtn) return;
+      var photos = Array.prototype.slice.call(document.querySelectorAll(
+        '.flyer-frame img, .signature-photo img, .jar-strip img, .card-photo img, .size-photo img'
+      ));
+      if (!photos.length) return;
+      var index = 0;
+      var lastFocus = null;
+      function captionFor(el) {
+        return el.alt || el.getAttribute('data-caption') || 'Amone Amone';
+      }
+      function show(i) {
+        index = (i + photos.length) % photos.length;
+        var el = photos[index];
+        img.src = el.currentSrc || el.src;
+        img.alt = captionFor(el);
+        cap.textContent = captionFor(el);
+      }
+      function open(el) {
+        lastFocus = document.activeElement;
+        show(photos.indexOf(el));
+        box.classList.add('open');
+        box.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('lb-open');
+        closeBtn.focus();
+      }
+      function close() {
+        box.classList.remove('open');
+        box.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('lb-open');
+        img.src = '';
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      photos.forEach(function (el) {
+        el.addEventListener('click', function () { open(el); });
+      });
+      closeBtn.addEventListener('click', close);
+      prevBtn.addEventListener('click', function () { show(index - 1); });
+      nextBtn.addEventListener('click', function () { show(index + 1); });
+      box.addEventListener('click', function (ev) {
+        if (ev.target === box) close();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (!box.classList.contains('open')) return;
+        if (ev.key === 'Escape') close();
+        else if (ev.key === 'ArrowLeft') show(index - 1);
+        else if (ev.key === 'ArrowRight') show(index + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
